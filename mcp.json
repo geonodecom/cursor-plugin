@@ -2,8 +2,8 @@
   "mcpServers": {
     "geonode": {
       "url": "https://mcp.geonode.com/mcp",
-      "headers": {
-        "X-Api-Key": "${env:GEONODE_API_KEY}"
+      "auth": {
+        "CLIENT_ID": "PENDING-CURSOR-CLIENT-ID"
       }
     }
   }

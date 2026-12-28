@@ -12,16 +12,10 @@ In Cursor, run `/add-plugin geonode`, or open **Customize** and add Geonode from
 
 ## Access
 
-- **Without an API key**, limited keyless page extraction works: the `extract` tool fetches one page at a time.
-- **With an API key**, every tool is available within your plan: `search`, `extract`, `map`, `crawl`, `batch` and their job tools, plus `statistics` for usage.
+- **Without signing in**, limited keyless page extraction works: the `extract` tool fetches one page at a time.
+- **After you sign in** with your Geonode account, every tool is available within your plan: `search`, `extract`, `map`, `crawl`, `batch` and their job tools, plus `statistics` for usage. [Create a free Geonode account](https://geonode.com) if you do not have one.
 
-To use a key, set `GEONODE_API_KEY` in the environment Cursor starts from, then restart Cursor. For example, add this line to your shell profile and start Cursor from that shell:
-
-```bash
-export GEONODE_API_KEY=your-key
-```
-
-Get a key in the Geonode dashboard after you [create a free account](https://geonode.com).
+To sign in, open Cursor's MCP settings, find the Geonode server and log in. Cursor opens the Geonode sign-in page in your browser. On the consent screen, set a monthly request cap and click **Allow**. To disconnect, remove the app in the Geonode dashboard under **Settings > Connected apps**.
 
 ## Use
 
@@ -33,8 +27,8 @@ Ask in plain language, for example:
 
 ## What is sent and where
 
-- **Network.** The plugin talks only to `https://mcp.geonode.com/mcp`. It sends the page URLs and search queries your session asks for, with the requested options, and your API key if `GEONODE_API_KEY` is set.
-- **Your account.** Calls with a key run under your Geonode account and count against its plan.
+- **Network.** The plugin talks only to `https://mcp.geonode.com/mcp`. It sends the page URLs and search queries your session asks for, with the requested options, and, after you sign in, your Geonode access token.
+- **Your account.** Calls after sign-in run under your Geonode account and count against its plan.
 - **Local effects.** None from the plugin itself: no scripts, hooks, shell commands or background processes.
 - **Telemetry.** None.
 

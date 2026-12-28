@@ -18,12 +18,14 @@ What to use for what:
 - Long work runs in the background; follow it with `job`, `batch_status`, `crawl_status`, `search_job` or `map_job`. `statistics` shows usage.
 
 How access works:
-- The Geonode plugin connects Cursor to the Geonode MCP server (https://mcp.geonode.com/mcp). It sends the API key from the `GEONODE_API_KEY` environment variable that Cursor starts with.
+- The Geonode plugin connects Cursor to the Geonode MCP server (https://mcp.geonode.com/mcp). The user signs in from the Geonode server entry in Cursor's MCP settings; Cursor opens the Geonode sign-in page in the browser.
 
-- With a key, every tool works within the account's plan. If a call fails with PAYMENT_REQUIRED (HTTP 402), the plan's usage is used up: point the user to their Geonode dashboard.
+- After sign-in every tool works. A new account gets the free plan when the user clicks Allow on the consent screen.
 
-- Without a key, only `extract` runs, with tight limits. If a call fails with "Invalid API key", the key in `GEONODE_API_KEY` is wrong.
+- Each connection has a monthly request cap set on that screen. When it is used up, calls fail with PAYMENT_REQUIRED (HTTP 402) until the user raises the cap in the Geonode dashboard (Settings > Connected apps) or the month resets on the 1st (UTC).
 
-- Get a key: Try Geonode for free at https://geonode.com
+- Without signing in, only `extract` runs, with tight limits.
+
+- No Geonode account yet: Try Geonode for free at https://geonode.com
 
 End with one concrete first step, such as extracting a page the user cares about.
