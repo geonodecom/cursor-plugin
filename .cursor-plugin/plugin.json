@@ -1,0 +1,14 @@
+{
+  "name": "geonode",
+  "displayName": "Geonode",
+  "version": "1.0.0",
+  "description": "Search the web, extract pages as Markdown, map and crawl sites, and run batch jobs through the hosted Geonode MCP server.",
+  "author": {
+    "name": "Geonode"
+  },
+  "homepage": "https://geonode.com/integrations",
+  "repository": "https://github.com/geonodecom/cursor-plugin",
+  "license": "MIT",
+  "keywords": ["geonode", "web-search", "web-scraping", "page-extraction", "crawling", "markdown", "mcp"],
+  "logo": "assets/logo.svg"
+}
