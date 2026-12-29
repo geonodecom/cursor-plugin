@@ -3,7 +3,7 @@
     "geonode": {
       "url": "https://mcp.geonode.com/mcp",
       "auth": {
-        "CLIENT_ID": "PENDING-CURSOR-CLIENT-ID"
+        "CLIENT_ID": "https://cursor.com/oauth/mcp-client.json"
       }
     }
   }
