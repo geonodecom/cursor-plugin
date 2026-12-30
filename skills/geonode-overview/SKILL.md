@@ -19,13 +19,9 @@ What to use for what:
 
 How access works:
 - The Geonode plugin connects Cursor to the Geonode MCP server (https://mcp.geonode.com/mcp). Without an API key only `extract` runs, one page at a time with tight limits.
-
-- To unlock every tool, the user adds a Geonode API key once. Never ask the user to paste the key into the chat. Add a `geonode` entry under `mcpServers` in `~/.cursor/mcp.json`, keeping the other entries: `{"url": "https://mcp.geonode.com/mcp", "headers": {"X-Api-Key": "PASTE_YOUR_GEONODE_API_KEY"}}`. Then ask the user to copy a key from the Geonode dashboard (https://app.geonode.com, **API Keys**), replace the placeholder in that file, save it, and in Cursor's MCP settings open Geonode, turn off the Plugin source and keep the User source on. If you cannot edit that file, show the user the entry to add.
-
-- If a tool answers that it requires a Geonode account, do the steps above instead of repeating the server's message. If it answers `Invalid API key`, the placeholder is still in the file or the key is wrong: ask the user to check it in the dashboard, without printing it.
-
-- With a key, calls count against the account's plan. When the balance is used up, calls fail with PAYMENT_REQUIRED (HTTP 402) until the user tops up or upgrades in the Geonode dashboard.
-
+- To unlock every tool, the user adds a Geonode API key once. Never ask for the key in the chat. To set it up, add a `geonode` entry under `mcpServers` in `~/.cursor/mcp.json`: `{"url": "https://mcp.geonode.com/mcp", "headers": {"X-Api-Key": "YOUR_API_KEY"}}`. Merge the entry into the file without printing its contents; if a `geonode` entry with a key is already there, leave it unchanged. The user copies a key from the Geonode dashboard (https://app.geonode.com, **API Keys**), replaces the placeholder in that file, and in Cursor's MCP settings opens Geonode, turns off the Plugin source and keeps the User source on. If you cannot edit that file, show the user the entry to add.
+- If a tool answers that it requires a Geonode account, offer the steps above instead of repeating the server's message. Errors: after one answer that a tool requires a Geonode account, do not call that tool again in this session. `Invalid API key` means the placeholder is still in the file or the key is wrong: ask the user to check it in the dashboard, without printing it. PAYMENT_REQUIRED (HTTP 402) means the plan's balance is used up: stop calling paid tools and point the user to the Geonode dashboard. Never resubmit a batch or crawl without first checking its job ID.
+- With a key, calls count against the account's plan.
 - No Geonode account yet: Try Geonode for free at https://geonode.com
 
 End with one concrete first step, such as extracting a page the user cares about.
