@@ -18,13 +18,13 @@ What to use for what:
 - Long work runs in the background; follow it with `job`, `batch_status`, `crawl_status`, `search_job` or `map_job`. `statistics` shows usage.
 
 How access works:
-- The Geonode plugin connects Cursor to the Geonode MCP server (https://mcp.geonode.com/mcp). The user signs in from the Geonode server entry in Cursor's MCP settings; Cursor opens the Geonode sign-in page in the browser.
+- The Geonode plugin connects Cursor to the Geonode MCP server (https://mcp.geonode.com/mcp). Without an API key only `extract` runs, one page at a time with tight limits.
 
-- After sign-in every tool works. A new account gets the free plan when the user clicks Allow on the consent screen.
+- To unlock every tool, the user adds a Geonode API key once. Never ask the user to paste the key into the chat. Add a `geonode` entry under `mcpServers` in `~/.cursor/mcp.json`, keeping the other entries: `{"url": "https://mcp.geonode.com/mcp", "headers": {"X-Api-Key": "PASTE_YOUR_GEONODE_API_KEY"}}`. Then ask the user to copy a key from the Geonode dashboard (https://app.geonode.com, **API Keys**), replace the placeholder in that file, save it, and in Cursor's MCP settings open Geonode, turn off the Plugin source and keep the User source on. If you cannot edit that file, show the user the entry to add.
 
-- Each connection has a monthly request cap set on that screen. When it is used up, calls fail with PAYMENT_REQUIRED (HTTP 402) until the user raises the cap in the Geonode dashboard (Settings > Connected apps) or the month resets on the 1st (UTC).
+- If a tool answers that it requires a Geonode account, do the steps above instead of repeating the server's message. If it answers `Invalid API key`, the placeholder is still in the file or the key is wrong: ask the user to check it in the dashboard, without printing it.
 
-- Without signing in, only `extract` runs, with tight limits.
+- With a key, calls count against the account's plan. When the balance is used up, calls fail with PAYMENT_REQUIRED (HTTP 402) until the user tops up or upgrades in the Geonode dashboard.
 
 - No Geonode account yet: Try Geonode for free at https://geonode.com
 

@@ -11,7 +11,7 @@ Answer the user's question with evidence from pages you actually read.
 
 Use supplied URLs first. If discovery is needed, use an available search tool or authenticated Geonode search. Prefer primary sources and check dates for claims that can change. Anonymous Geonode MCP provides extraction, not search; if discovery is unavailable, ask for URLs or explain the limited scope.
 
-Read selected pages through the user's Geonode MCP connection, inspecting tool schemas as needed. Call `extract` with `{"extract_request": {"url": "<page URL>", "formats": ["markdown"]}}`; without `formats` it returns only HTML. If the Geonode tools are missing, ask the user to check that the Geonode plugin is installed and enabled in Cursor. Search needs sign-in: the user signs in from the Geonode server entry in Cursor's MCP settings. Check for tool errors and unusable page content before treating a source as evidence.
+Read selected pages through the user's Geonode MCP connection, inspecting tool schemas as needed. Call `extract` with `{"extract_request": {"url": "<page URL>", "formats": ["markdown"]}}`; without `formats` it returns only HTML. If the Geonode tools are missing, ask the user to check that the Geonode plugin is installed and enabled in Cursor. Search needs a Geonode API key: follow the API key steps in the geonode-overview skill. Check for tool errors and unusable page content before treating a source as evidence.
 
 ## Build the answer
 

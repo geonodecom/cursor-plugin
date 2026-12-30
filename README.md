@@ -12,10 +12,24 @@ In Cursor, run `/add-plugin geonode`, or open **Customize** and add Geonode from
 
 ## Access
 
-- **Without signing in**, limited keyless page extraction works: the `extract` tool fetches one page at a time.
-- **After you sign in** with your Geonode account, every tool is available within your plan: `search`, `extract`, `map`, `crawl`, `batch` and their job tools, plus `statistics` for usage. [Create a free Geonode account](https://geonode.com) if you do not have one.
+- **Without an API key**, limited keyless page extraction works: the `extract` tool fetches one page at a time.
+- **With your Geonode API key**, every tool is available within your plan: `search`, `extract`, `map`, `crawl`, `batch` and their job tools, plus `statistics` for usage. [Create a free Geonode account](https://geonode.com) if you do not have one.
 
-To sign in, open Cursor's MCP settings, find the Geonode server and log in. Cursor opens the Geonode sign-in page in your browser. On the consent screen, set a monthly request cap and click **Allow**. To disconnect, remove the app in the Geonode dashboard under **Settings > Connected apps**.
+To add your key:
+
+1. In the Geonode dashboard, open **API Keys** and copy a key.
+2. Add this entry under `mcpServers` in `~/.cursor/mcp.json`, keeping your other servers, and paste the key in place of the placeholder:
+
+   ```json
+   "geonode": {
+     "url": "https://mcp.geonode.com/mcp",
+     "headers": { "X-Api-Key": "PASTE_YOUR_GEONODE_API_KEY" }
+   }
+   ```
+
+3. In Cursor's MCP settings, open **Geonode**, turn off the **Plugin** source and keep the **User** source on.
+
+You can also ask the agent to set this up: it adds the entry with the placeholder, and you paste the key into the file yourself. Keep the key out of the chat.
 
 ## Use
 
@@ -27,8 +41,8 @@ Ask in plain language, for example:
 
 ## What is sent and where
 
-- **Network.** The plugin talks only to `https://mcp.geonode.com/mcp`. It sends the page URLs and search queries your session asks for, with the requested options, and, after you sign in, your Geonode access token.
-- **Your account.** Calls after sign-in run under your Geonode account and count against its plan.
+- **Network.** The plugin talks only to `https://mcp.geonode.com/mcp`. It sends the page URLs and search queries your session asks for, with the requested options, and, once you add it, your Geonode API key in the `X-Api-Key` header.
+- **Your account.** Calls with your key run under your Geonode account and count against its plan.
 - **Local effects.** None from the plugin itself: no scripts, hooks, shell commands or background processes.
 - **Telemetry.** None.
 
